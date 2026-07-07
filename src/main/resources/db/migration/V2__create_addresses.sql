@@ -1,0 +1,12 @@
+CREATE TABLE addresses
+(
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    line1 VARCHAR(255) NOT NULL,
+    line2 VARCHAR(255),
+
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100),
+    country VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(20) NOT NULL
+);
