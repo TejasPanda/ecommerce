@@ -160,7 +160,7 @@ http://localhost:8081/v3/api-docs
 ## Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/TejasPanda/ecommerce.git
 ```
 
 ## Create the database
