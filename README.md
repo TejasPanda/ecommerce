@@ -1,4 +1,4 @@
-# Meckeys E-Commerce Backend
+# E-Commerce Backend
 
 A RESTful backend for an e-commerce platform built using **Spring Boot 4.1**, following a layered architecture and modern Spring Boot practices.
 
