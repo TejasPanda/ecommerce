@@ -8,8 +8,8 @@ public class Ean13Validator implements ConstraintValidator<ValidEan13, String> {
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
 
-        if (value == null || !value.matches("\\d{13}")) {
-            return false;
+        if (value == null || value.isBlank()) {
+            return true;
         }
 
         int sum = 0;

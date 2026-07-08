@@ -1,5 +1,6 @@
 package com.meckeys.ecommerce.dto.request;
 
+import com.meckeys.ecommerce.validation.ValidEan13;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
@@ -31,7 +32,7 @@ public class UpdateProductRequest {
     private BigDecimal price;
 
     @NotBlank
-    @Pattern(regexp = "^\\d{13}$", message = "SKU must be a 13-digit EAN-13 code")
+    @ValidEan13
     private String sku;
 
     @Min(0)
