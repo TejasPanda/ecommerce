@@ -1,8 +1,8 @@
 # E-Commerce Backend
 
-A RESTful backend for an e-commerce platform built using **Spring Boot 4.1**, following a layered architecture and modern Spring Boot practices.
+A RESTful e-commerce backend built using **Spring Boot 4.1**, following a layered architecture and modern Spring Boot best practices.
 
-The project includes JWT-based authentication, role-based authorization, product management, user management, category management, reviews, dynamic product search, and automatic API documentation using Swagger/OpenAPI.
+The project provides JWT-based authentication, role-based authorization, product management, category management, user management, review management, dynamic product search, Flyway database migrations, jOOQ integration, and automatic API documentation using Swagger/OpenAPI.
 
 ---
 
@@ -18,17 +18,17 @@ The project includes JWT-based authentication, role-based authorization, product
 ## Product Management
 - Create, update and delete products (Admin)
 - View products
-- Product search with:
-    - Pagination
-    - Name search
-    - Category filter
-    - Price range filter
-    - Rating range filter
-    - Stock availability filter
-    - Sorting by:
-        - Price
-        - Rating
-        - Number of Reviews
+- Dynamic product search with:
+  - Pagination
+  - Name search
+  - Category filter
+  - Price range filter
+  - Rating range filter
+  - Stock availability filter
+  - Sorting by:
+    - Price
+    - Rating
+    - Number of reviews
 
 ## User Management
 - Customer registration
@@ -58,6 +58,7 @@ The project includes JWT-based authentication, role-based authorization, product
 - MySQL
 - Flyway database migrations
 - jOOQ DSL
+- Automatic jOOQ code generation during Maven build
 
 ## Documentation
 - Swagger / OpenAPI
@@ -75,9 +76,9 @@ The project includes JWT-based authentication, role-based authorization, product
 - Spring Boot 4.1.0
 - Spring Security
 - JWT (jjwt)
-- MySQL
-- jOOQ
+- MySQL 8
 - Flyway
+- jOOQ
 - Swagger / OpenAPI
 - Maven
 - Lombok
@@ -103,10 +104,10 @@ src
 ├── security
 ├── config
 ├── exception
-├── generated
 ├── resources
 │   └── db
 │       └── migration
+└── test
 ```
 
 ---
@@ -119,13 +120,13 @@ src
 | View Products | Public |
 | View Categories | Public |
 | View Reviews | Public |
-| Update Own Profile | Customer / Admin |
-| Create Review | Customer /Admin |
-| Update Own Review | Customer |
-| User Management | Admin |
-| Product Management | Admin |
-| Category Management | Admin |
-| Delete Reviews | Admin |
+| Update Own Profile | CUSTOMER / ADMIN |
+| Create Review | CUSTOMER / ADMIN |
+| Update Own Review | CUSTOMER |
+| User Management | ADMIN |
+| Product Management | ADMIN |
+| Category Management | ADMIN |
+| Delete Reviews | ADMIN |
 
 ---
 
@@ -150,28 +151,39 @@ http://localhost:8081/v3/api-docs
 # Prerequisites
 
 - Java 21
-- Maven
-- MySQL
+- Maven 3.9+
+- MySQL 8+
 
 ---
 
 # Running the Project
 
-## Clone the repository
+## 1. Clone the repository
 
 ```bash
 git clone https://github.com/TejasPanda/ecommerce.git
+cd ecommerce
 ```
 
-## Create the database
+---
+
+## 2. Create the database
 
 ```sql
 CREATE DATABASE ecommerce_db;
 ```
 
-## Configure the database
+---
 
-Update `application.properties`
+## 3. Configure the database
+
+Update:
+
+```
+src/main/resources/application.properties
+```
+
+Example:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce_db
@@ -179,23 +191,52 @@ spring.datasource.username=root
 spring.datasource.password=your_password
 ```
 
-If the database schema is modified, regenerate the jOOQ classes before building the project.
+---
 
-## Run the application
+## 4. Build the project
 
-Windows
+### Windows
+
+```bash
+mvnw.cmd clean install
+```
+
+### Linux / macOS
+
+```bash
+./mvnw clean install
+```
+
+During the Maven build:
+
+- Database configuration is loaded from `application.properties`
+- Flyway executes all database migrations
+- jOOQ generates Java classes from the migrated schema
+- The project is compiled
+- Unit tests are executed
+- The executable JAR is created
+
+---
+
+## 5. Run the application
+
+### Windows
 
 ```bash
 mvnw.cmd spring-boot:run
 ```
 
-Linux / macOS
+### Linux / macOS
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Flyway migrations execute automatically during startup.
+The application starts on:
+
+```
+http://localhost:8081
+```
 
 ---
 
@@ -223,7 +264,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 # Seeded Admin Account
 
-If the seed migration is enabled:
+After running the Flyway migrations:
 
 **Email**
 
@@ -240,6 +281,14 @@ Admin@123
 ---
 
 # Running Tests
+
+Windows
+
+```bash
+mvnw.cmd test
+```
+
+Linux / macOS
 
 ```bash
 ./mvnw test
@@ -264,16 +313,31 @@ Skipped   : 0
 # Assignment Highlights
 
 - Layered Architecture
-- Spring Security with JWT Authentication
+- Spring Security
+- JWT Authentication
 - Role-Based Authorization
 - jOOQ DSL
-- Flyway Migrations
+- Flyway Database Migrations
+- Automatic jOOQ Code Generation
 - Bean Validation
 - Custom EAN-13 SKU Validation
 - Dynamic Product Search
 - Pagination & Sorting
-- Swagger / OpenAPI Documentation
+- Swagger / OpenAPI
 - Unit Testing
+
+---
+
+# Notes
+
+- The database schema is managed using **Flyway**.
+- jOOQ generated classes are created automatically during the Maven build.
+- Running `mvn clean install` on a fresh database automatically:
+  1. Executes Flyway migrations.
+  2. Generates jOOQ classes.
+  3. Compiles the project.
+  4. Runs all tests.
+  5. Produces the executable JAR.
 
 ---
 
