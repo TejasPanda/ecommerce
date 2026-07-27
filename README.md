@@ -1,21 +1,21 @@
-# E-Commerce site
+# E-Commerce Backend
 
-A RESTful backend for an e-commerce platform built using Spring Boot following a layered architecture.
+A RESTful backend for an e-commerce platform built using **Spring Boot 4.1**, following a layered architecture and modern Spring Boot practices.
 
-The project implements JWT-based authentication, role-based authorization, product management, user management, reviews, product search, and automatic API documentation using Swagger/OpenAPI.
+The project includes JWT-based authentication, role-based authorization, product management, user management, category management, reviews, dynamic product search, and automatic API documentation using Swagger/OpenAPI.
 
 ---
 
-## Features
+# Features
 
-### Authentication
+## Authentication
 - JWT Authentication
 - BCrypt password hashing
 - User registration
 - User login
 - Role-based authorization (ADMIN / CUSTOMER)
 
-### Product Management
+## Product Management
 - Create, update and delete products (Admin)
 - View products
 - Product search with:
@@ -25,42 +25,44 @@ The project implements JWT-based authentication, role-based authorization, produ
     - Price range filter
     - Rating range filter
     - Stock availability filter
-    - Sorting by price, rating and review count
+    - Sorting by:
+        - Price
+        - Rating
+        - Number of Reviews
 
-### User Management
+## User Management
 - Customer registration
 - Admin user management
 - Update own profile
-- Billing address
-- Shipping address
+- Billing & shipping addresses
 - Contact information management
 
-### Category Management
+## Category Management
 - View categories
 - Create, update and delete categories (Admin)
 
-### Reviews
+## Review Management
 - Create reviews
 - Update own reviews
 - Delete reviews (Admin)
 - One review per customer per product
 - Automatic product rating recalculation
 
-### Validation & Error Handling
-- Bean Validation
-- Custom validation
+## Validation & Error Handling
+- Jakarta Bean Validation
+- Custom EAN-13 SKU validation
 - Global exception handling
-- Standardized error responses
+- Standardized API error responses
 
-### Database
+## Database
 - MySQL
-- Flyway migrations
+- Flyway database migrations
 - jOOQ DSL
 
-### Documentation
+## Documentation
 - Swagger / OpenAPI
 
-### Testing
+## Testing
 - JUnit 5
 - Mockito
 - AssertJ
@@ -76,11 +78,12 @@ The project implements JWT-based authentication, role-based authorization, produ
 - MySQL
 - jOOQ
 - Flyway
-- Swagger/OpenAPI
+- Swagger / OpenAPI
 - Maven
+- Lombok
 - JUnit 5
 - Mockito
-- Lombok
+- AssertJ
 
 ---
 
@@ -92,18 +95,18 @@ src
 ├── service
 │   └── impl
 ├── repository
+├── mapper
 ├── dto
 │   ├── request
 │   └── response
-├── mapper
-├── entity
+├── validation
+├── security
 ├── config
 ├── exception
-├── security
-├── validation
-└── resources
-    └── db
-        └── migration
+├── generated
+├── resources
+│   └── db
+│       └── migration
 ```
 
 ---
@@ -111,13 +114,13 @@ src
 # Security
 
 | Endpoint | Access |
-|-----------|--------|
+|----------|--------|
 | Authentication | Public |
 | View Products | Public |
 | View Categories | Public |
 | View Reviews | Public |
 | Update Own Profile | Customer / Admin |
-| Create Review | Customer / Admin |
+| Create Review | Customer /Admin |
 | Update Own Review | Customer |
 | User Management | Admin |
 | Product Management | Admin |
@@ -128,13 +131,15 @@ src
 
 # API Documentation
 
-Swagger UI
+After starting the application:
+
+### Swagger UI
 
 ```
 http://localhost:8081/swagger-ui/index.html
 ```
 
-OpenAPI JSON
+### OpenAPI Specification
 
 ```
 http://localhost:8081/v3/api-docs
@@ -142,21 +147,29 @@ http://localhost:8081/v3/api-docs
 
 ---
 
+# Prerequisites
+
+- Java 21
+- Maven
+- MySQL
+
+---
+
 # Running the Project
 
-## 1. Clone the repository
+## Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/TejasPanda/ecommerce.git
 ```
 
-## 2. Create the database
+## Create the database
 
 ```sql
 CREATE DATABASE ecommerce_db;
 ```
 
-## 3. Configure the database
+## Configure the database
 
 Update `application.properties`
 
@@ -166,13 +179,23 @@ spring.datasource.username=root
 spring.datasource.password=your_password
 ```
 
-## 4. Run the application
+If the database schema is modified, regenerate the jOOQ classes before building the project.
+
+## Run the application
+
+Windows
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Linux / macOS
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Flyway migrations will execute automatically during startup.
+Flyway migrations execute automatically during startup.
 
 ---
 
@@ -190,7 +213,7 @@ POST /api/v1/auth/register
 POST /api/v1/auth/login
 ```
 
-Use the returned JWT token in protected requests.
+Use the returned JWT token for protected endpoints.
 
 ```
 Authorization: Bearer <JWT_TOKEN>
@@ -235,6 +258,22 @@ Failures  : 0
 Errors    : 0
 Skipped   : 0
 ```
+
+---
+
+# Assignment Highlights
+
+- Layered Architecture
+- Spring Security with JWT Authentication
+- Role-Based Authorization
+- jOOQ DSL
+- Flyway Migrations
+- Bean Validation
+- Custom EAN-13 SKU Validation
+- Dynamic Product Search
+- Pagination & Sorting
+- Swagger / OpenAPI Documentation
+- Unit Testing
 
 ---
 
